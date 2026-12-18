@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Controle de Investimentos — FIIs
 
-## Getting Started
+App Next.js + Supabase para acompanhar carteira de fundos imobiliários: cotação atual (Brapi), preço médio, quantidade, P&L e dividendos.
 
-First, run the development server:
+## Setup
+
+1. Copie `.env.example` para `.env.local` e preencha:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (ou `NEXT_PUBLIC_SUPABASE_ANON_KEY`)
+   - `BRAPI_API_KEY`
+   - `NEXT_PUBLIC_SITE_URL` (ex.: `http://localhost:3000`)
+2. No Supabase SQL Editor, execute `supabase/schema.sql`.
+3. Em Authentication, desative Confirm email se quiser testar local sem e-mail.
+4. Rode:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+No Windows, `npm run dev` já carrega os certificados do sistema (mesmo fix do pré-natal) para evitar `fetch failed` no Supabase.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Abra [http://localhost:3000](http://localhost:3000).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Fluxos
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Carteira**: lista FIIs com preço atual, custo, mercado, P&L e dividendos.
+- **CRUD**: adicionar/editar/remover posição (ticker, médio, qtd, div./cota, acumulado).
+- **Atualizar cotações**: consulta Brapi em lote via `/api/quotes`.
+- **Fechar mês**: grava snapshot em `dividend_months`, soma no acumulado e zera o rendimento/cota do mês.

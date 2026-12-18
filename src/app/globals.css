@@ -1,26 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eef2f4;
+  --foreground: #152029;
+  --card: #f8fafb;
+  --muted: #5d6b76;
+  --accent: #0f766e;
+  --accent-soft: #d7efeb;
+  --positive: #0f766e;
+  --negative: #b42318;
+  --line: #d5dee5;
+  --surface: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-plex);
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(circle at top left, #d9ebe8 0%, transparent 42%),
+    radial-gradient(circle at top right, #dbe4ee 0%, transparent 38%),
+    var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta), "Segoe UI", sans-serif;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+.table-scroll {
+  overflow-x: auto;
 }
