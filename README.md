@@ -29,4 +29,5 @@ Abra [http://localhost:3000](http://localhost:3000).
 - **Atualizar cotações**: consulta Brapi em lote via `/api/quotes`.
 - **Fechar mês**: grava snapshot em `dividend_months`, soma no acumulado e zera o rendimento/cota do mês.
 
-
+  
+  
