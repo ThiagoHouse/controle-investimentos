@@ -28,3 +28,5 @@ Abra [http://localhost:3000](http://localhost:3000).
 - **CRUD**: adicionar/editar/remover posição (ticker, médio, qtd, div./cota, acumulado).
 - **Atualizar cotações**: consulta Brapi em lote via `/api/quotes`.
 - **Fechar mês**: grava snapshot em `dividend_months`, soma no acumulado e zera o rendimento/cota do mês.
+
+
