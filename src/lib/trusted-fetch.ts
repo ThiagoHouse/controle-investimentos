@@ -8,10 +8,24 @@ const httpsAgent = new https.Agent({
   rejectUnauthorized: process.platform !== "win32",
 });
 
+const NULL_BODY_STATUSES = new Set([101, 103, 204, 205, 304]);
+
 function requestUrl(input: RequestInfo | URL) {
   if (input instanceof URL) return input;
   if (typeof input === "string") return new URL(input);
   return new URL(input.url);
+}
+
+function toFetchResponse(
+  statusCode: number | undefined,
+  statusText: string,
+  headers: Headers,
+  chunks: Buffer[],
+) {
+  const status =
+    statusCode && statusCode >= 200 && statusCode <= 599 ? statusCode : 500;
+  const body = NULL_BODY_STATUSES.has(status) ? null : Buffer.concat(chunks);
+  return new Response(body, { status, statusText, headers });
 }
 
 function requestHeaders(
@@ -76,22 +90,38 @@ export const trustedFetch: typeof fetch = (async (input, init) => {
       (res) => {
         const chunks: Buffer[] = [];
         res.on("data", (chunk) => chunks.push(Buffer.from(chunk)));
-        res.on("end", () => {
-          const responseHeaders = new Headers();
-          for (const [key, value] of Object.entries(res.headers)) {
-            if (typeof value === "undefined") continue;
-            responseHeaders.set(
-              key,
-              Array.isArray(value) ? value.join(", ") : value,
-            );
-          }
-          resolve(
-            new Response(Buffer.concat(chunks), {
-              status: res.statusCode ?? 500,
-              statusText: res.statusMessage ?? "",
-              headers: responseHeaders,
+        res.on("error", (error) => {
+          reject(
+            new Error(`fetch failed (${error.name}: ${error.message})`, {
+              cause: error,
             }),
           );
+        });
+        res.on("end", () => {
+          try {
+            const responseHeaders = new Headers();
+            for (const [key, value] of Object.entries(res.headers)) {
+              if (typeof value === "undefined") continue;
+              responseHeaders.set(
+                key,
+                Array.isArray(value) ? value.join(", ") : value,
+              );
+            }
+            resolve(
+              toFetchResponse(
+                res.statusCode,
+                res.statusMessage ?? "",
+                responseHeaders,
+                chunks,
+              ),
+            );
+          } catch (error) {
+            reject(
+              error instanceof Error
+                ? error
+                : new Error("fetch failed (invalid response)"),
+            );
+          }
         });
       },
     );
