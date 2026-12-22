@@ -11,11 +11,3 @@ export function getSupabaseEnv() {
     configured: Boolean(url && key),
   };
 }
-
-export function getBrapiEnv() {
-  const key = process.env.BRAPI_API_KEY?.trim();
-  return {
-    key,
-    configured: Boolean(key),
-  };
-}

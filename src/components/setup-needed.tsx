@@ -7,7 +7,7 @@ export function SetupNeeded() {
         Controle de Investimentos
       </p>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight">
-        Falta conectar o Supabase e a Brapi
+        Falta conectar o Supabase
       </h1>
       <p className="mt-3 max-w-xl text-muted">
         O app já está pronto para carteira de FIIs, cotações e dividendos. Configure
@@ -34,19 +34,14 @@ export function SetupNeeded() {
           <code className="rounded bg-accent-soft px-1.5">.env.example</code>.
         </li>
         <li>
-          <strong>3.</strong> Adicione também{" "}
-          <code className="rounded bg-accent-soft px-1.5">BRAPI_API_KEY</code>{" "}
-          (obtenha em brapi.dev).
-        </li>
-        <li>
-          <strong>4.</strong> No SQL Editor, execute{" "}
+          <strong>3.</strong> No SQL Editor, execute{" "}
           <code className="rounded bg-accent-soft px-1.5">
             supabase/schema.sql
           </code>
           .
         </li>
         <li>
-          <strong>5.</strong> Em Authentication, pode desativar Confirm email
+          <strong>4.</strong> Em Authentication, pode desativar Confirm email
           enquanto testa localmente. Reinicie o{" "}
           <code className="rounded bg-accent-soft px-1.5">npm run dev</code>.
         </li>

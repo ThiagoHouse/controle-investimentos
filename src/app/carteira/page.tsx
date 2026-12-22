@@ -2,7 +2,7 @@ import { createHolding } from "@/app/actions/holdings";
 import { CloseMonthButton } from "@/components/close-month-button";
 import { HoldingForm } from "@/components/holding-form";
 import { PortfolioTable } from "@/components/portfolio-table";
-import { fetchQuotes } from "@/lib/brapi";
+import { fetchQuotes } from "@/lib/yahoo";
 import { toNumber } from "@/lib/calc";
 import { getSupabaseEnv } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
@@ -63,8 +63,8 @@ export default async function CarteiraPage() {
             Fundos imobiliários
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-muted">
-            Preço atual via Brapi. Preço médio, quantidade e dividendos você
-            controla. O P&L compara custo × valor de mercado.
+            Preço atual via Yahoo Finance. Preço médio, quantidade e dividendos
+            você controla. O P&L compara custo × valor de mercado.
           </p>
         </div>
         <CloseMonthButton />

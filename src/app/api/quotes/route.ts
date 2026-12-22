@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { fetchQuotes } from "@/lib/brapi";
+import { fetchQuotes } from "@/lib/yahoo";
 import { createClient } from "@/lib/supabase/server";
 
 export async function GET(request: Request) {
