@@ -99,7 +99,9 @@ export function PortfolioTable({
             </div>
             <div className="flex items-center justify-between gap-3">
               <dt className="text-muted">Dividendos recebidos</dt>
-              <dd className="font-mono">{formatBRL(totals.dividendsLifetime)}</dd>
+              <dd className="font-mono text-positive">
+                {formatBRL(totals.dividendsLifetime)}
+              </dd>
             </div>
           </dl>
         </div>
@@ -117,6 +119,7 @@ export function PortfolioTable({
           <Summary
             label="Div. acumulado"
             value={formatBRL(totals.dividendsLifetime)}
+            tone="positive"
           />
         </div>
       </div>
@@ -196,7 +199,7 @@ export function PortfolioTable({
                   <td className="px-4 py-3 font-mono text-[13px]">
                     {formatBRL(row.dividendMonthTotal)}
                   </td>
-                  <td className="px-4 py-3 font-mono text-[13px]">
+                  <td className="px-4 py-3 font-mono text-[13px] text-positive">
                     {formatBRL(row.dividends_lifetime)}
                   </td>
                   <td className="px-4 py-3">
