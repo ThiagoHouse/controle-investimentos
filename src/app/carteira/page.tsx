@@ -64,7 +64,8 @@ export default async function CarteiraPage() {
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-muted">
             Preço atual via Yahoo Finance. Preço médio, quantidade e dividendos
-            você controla. O P&L compara custo × valor de mercado.
+            você controla. O P&L compara custo × valor de mercado. O lucro soma
+            P&L e dividendos acumulados.
           </p>
         </div>
         <CloseMonthButton />

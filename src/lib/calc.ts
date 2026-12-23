@@ -43,18 +43,20 @@ export function buildHoldingRow(
   const costTotal = avgPrice * quantity;
   const marketTotal = currentPrice != null ? currentPrice * quantity : null;
   const pnl = marketTotal != null ? marketTotal - costTotal : null;
+  const dividendsLifetime = toNumber(holding.dividends_lifetime);
 
   return {
     ...holding,
     avg_price: avgPrice,
     quantity,
     dividend_per_share_month: dividendPerShare,
-    dividends_lifetime: toNumber(holding.dividends_lifetime),
+    dividends_lifetime: dividendsLifetime,
     currentPrice,
     costTotal,
     marketTotal,
     pnl,
     dividendMonthTotal: dividendPerShare * quantity,
+    profit: pnl != null ? pnl + dividendsLifetime : null,
   };
 }
 

@@ -9,6 +9,7 @@
   --accent-soft: #d7efeb;
   --positive: #0f766e;
   --negative: #b42318;
+  --dividend: #1d4ed8;
   --line: #d5dee5;
   --surface: #ffffff;
 }
@@ -22,6 +23,7 @@
   --color-accent-soft: var(--accent-soft);
   --color-positive: var(--positive);
   --color-negative: var(--negative);
+  --color-dividend: var(--dividend);
   --color-line: var(--line);
   --color-surface: var(--surface);
   --font-sans: var(--font-jakarta);

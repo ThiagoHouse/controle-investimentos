@@ -99,7 +99,7 @@ export function PortfolioTable({
             </div>
             <div className="flex items-center justify-between gap-3">
               <dt className="text-muted">Dividendos recebidos</dt>
-              <dd className="font-mono text-positive">
+              <dd className="font-mono text-dividend">
                 {formatBRL(totals.dividendsLifetime)}
               </dd>
             </div>
@@ -119,7 +119,7 @@ export function PortfolioTable({
           <Summary
             label="Div. acumulado"
             value={formatBRL(totals.dividendsLifetime)}
-            tone="positive"
+            tone="dividend"
           />
         </div>
       </div>
@@ -155,6 +155,7 @@ export function PortfolioTable({
                 <th className="px-4 py-3 font-medium">Div./cota</th>
                 <th className="px-4 py-3 font-medium">Div. mês</th>
                 <th className="px-4 py-3 font-medium">Div. acum.</th>
+                <th className="px-4 py-3 font-medium">Lucro</th>
                 <th className="px-4 py-3 font-medium">Ações</th>
               </tr>
             </thead>
@@ -199,25 +200,45 @@ export function PortfolioTable({
                   <td className="px-4 py-3 font-mono text-[13px]">
                     {formatBRL(row.dividendMonthTotal)}
                   </td>
-                  <td className="px-4 py-3 font-mono text-[13px] text-positive">
+                  <td className="px-4 py-3 font-mono text-[13px] text-dividend">
                     {formatBRL(row.dividends_lifetime)}
                   </td>
+                  <td
+                    className={`px-4 py-3 font-mono text-[13px] ${
+                      row.profit == null
+                        ? ""
+                        : row.profit >= 0
+                          ? "text-positive"
+                          : "text-negative"
+                    }`}
+                    title="P&L + dividendos acumulados"
+                  >
+                    {formatBRL(row.profit)}
+                  </td>
                   <td className="px-4 py-3">
-                    <div className="flex flex-col gap-2">
+                    <div className="flex flex-col items-start gap-0.5">
                       <button
                         type="button"
                         onClick={() =>
                           setEditingId((id) => (id === row.id ? null : row.id))
                         }
-                        className="text-left text-accent underline"
+                        aria-label={
+                          editingId === row.id
+                            ? `Fechar edição de ${row.ticker}`
+                            : `Editar ${row.ticker}`
+                        }
+                        title={editingId === row.id ? "Fechar" : "Editar"}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-accent transition hover:bg-accent-soft"
                       >
-                        {editingId === row.id ? "Fechar" : "Editar"}
+                        {editingId === row.id ? <CloseIcon /> : <PencilIcon />}
                       </button>
                       <form action={deleteHolding}>
                         <input type="hidden" name="id" value={row.id} />
                         <button
                           type="submit"
-                          className="text-left text-negative underline"
+                          aria-label={`Remover ${row.ticker}`}
+                          title="Remover"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-negative transition hover:bg-negative/10"
                           onClick={(event) => {
                             if (
                               !window.confirm(
@@ -228,7 +249,7 @@ export function PortfolioTable({
                             }
                           }}
                         >
-                          Remover
+                          <TrashIcon />
                         </button>
                       </form>
                     </div>
@@ -263,6 +284,63 @@ export function PortfolioTable({
   );
 }
 
+function PencilIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-[18px] w-[18px]"
+      aria-hidden="true"
+    >
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+    </svg>
+  );
+}
+
+function TrashIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-[18px] w-[18px]"
+      aria-hidden="true"
+    >
+      <path d="M4 7h16" />
+      <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+      <path d="M6 7v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7" />
+      <path d="M10 11v6" />
+      <path d="M14 11v6" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-[18px] w-[18px]"
+      aria-hidden="true"
+    >
+      <path d="M6 6l12 12" />
+      <path d="M18 6 6 18" />
+    </svg>
+  );
+}
+
 function Summary({
   label,
   value,
@@ -270,7 +348,7 @@ function Summary({
 }: {
   label: string;
   value: string;
-  tone?: "positive" | "negative";
+  tone?: "positive" | "negative" | "dividend";
 }) {
   return (
     <div className="rounded-2xl border border-line bg-surface px-4 py-3">
@@ -281,7 +359,9 @@ function Summary({
             ? "text-positive"
             : tone === "negative"
               ? "text-negative"
-              : ""
+              : tone === "dividend"
+                ? "text-dividend"
+                : ""
         }`}
       >
         {value}

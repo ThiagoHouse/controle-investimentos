@@ -35,6 +35,7 @@ export type HoldingRow = Holding & {
   marketTotal: number | null;
   pnl: number | null;
   dividendMonthTotal: number;
+  profit: number | null;
 };
 
 export type PortfolioTotals = {
