@@ -151,9 +151,9 @@ export function PortfolioTable({
                 <th className="px-4 py-3 font-medium">Qtd</th>
                 <th className="px-4 py-3 font-medium">Custo</th>
                 <th className="px-4 py-3 font-medium">Mercado</th>
-                <th className="px-4 py-3 font-medium">P&L</th>
                 <th className="px-4 py-3 font-medium">Div./cota</th>
                 <th className="px-4 py-3 font-medium">Div. mês</th>
+                <th className="px-4 py-3 font-medium">P&L</th>
                 <th className="px-4 py-3 font-medium">Div. acum.</th>
                 <th className="px-4 py-3 font-medium">Lucro</th>
                 <th className="px-4 py-3 font-medium">Ações</th>
@@ -183,6 +183,12 @@ export function PortfolioTable({
                   <td className="px-4 py-3 font-mono text-[13px]">
                     {formatBRL(row.marketTotal)}
                   </td>
+                  <td className="px-4 py-3 font-mono text-[13px]">
+                    {formatBRL(row.dividend_per_share_month)}
+                  </td>
+                  <td className="px-4 py-3 font-mono text-[13px]">
+                    {formatBRL(row.dividendMonthTotal)}
+                  </td>
                   <td
                     className={`px-4 py-3 font-mono text-[13px] ${
                       row.pnl == null
@@ -193,12 +199,6 @@ export function PortfolioTable({
                     }`}
                   >
                     {formatBRL(row.pnl)}
-                  </td>
-                  <td className="px-4 py-3 font-mono text-[13px]">
-                    {formatBRL(row.dividend_per_share_month)}
-                  </td>
-                  <td className="px-4 py-3 font-mono text-[13px]">
-                    {formatBRL(row.dividendMonthTotal)}
                   </td>
                   <td className="px-4 py-3 font-mono text-[13px] text-dividend">
                     {formatBRL(row.dividends_lifetime)}
